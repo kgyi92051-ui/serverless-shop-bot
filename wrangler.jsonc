@@ -1,0 +1,1 @@
+{"name":"mlbb-shop-test","main":"worker.js","compatibility_date":"2025-01-01","workers_dev":true,"d1_databases":[{"binding":"DB","database_name":"mlbb-shop-test","database_id":"2dd64e8f-0995-4697-850d-0257cad15f8b"}]}
