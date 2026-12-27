@@ -485,7 +485,7 @@ export default {
     if (request.method === "GET" && url.pathname === "/") {
       return new Response("MLBB shop bot (serverless test) is running.");
     }
-    if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
+    if (request.method === "POST" && url.pathname === "/admin/price") { if (!env.ADMIN_SECRET || request.headers.get("x-admin-secret") !== env.ADMIN_SECRET) return new Response("Forbidden", { status: 403 }); let body; try { body = await request.json(); } catch { return new Response("Bad request", { status: 400 }); } const product_id = body?.product_id; const price_ks = body?.price_ks; if (!Number.isInteger(product_id) || !Number.isInteger(price_ks) || price_ks <= 0) return new Response("Bad request", { status: 400 }); const result = await env.DB.prepare("UPDATE products SET price_ks = ? WHERE id = ?").bind(price_ks, product_id).run(); if (!result.meta || result.meta.changes === 0) return new Response("Not found", { status: 404 }); return Response.json({ ok: true, product_id, price_ks }); } if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
     if (env.WEBHOOK_SECRET) {
       const got = request.headers.get("x-telegram-bot-api-secret-token");
       if (got !== env.WEBHOOK_SECRET) return new Response("Forbidden", { status: 403 });
